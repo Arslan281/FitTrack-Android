@@ -1,123 +1,195 @@
-
-<ScrollView
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/drawerLayout"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:background="@color/fit_background">
+    android:layout_height="match_parent">
 
+    <!-- Main Dashboard Content -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:background="@color/fit_background">
 
-        <TextView
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/dashboardToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/fit_primary"
+            android:elevation="4dp"
+            android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+            app:title="FitTrack"
+            app:titleTextColor="@android:color/white" />
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/dashboardTabs"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="FitTrack"
-            android:textSize="32sp"
-            android:textStyle="bold"
-            android:textColor="@color/fit_primary"
-            android:gravity="center"
-            android:layout_marginTop="35dp"/>
+            android:background="@color/fit_card"
+            app:tabIndicatorColor="@color/fit_primary"
+            app:tabSelectedTextColor="@color/fit_primary"
+            app:tabTextColor="@color/fit_text">
 
-        <TextView
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Home" />
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Exercises" />
+
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Workout" />
+
+        </com.google.android.material.tabs.TabLayout>
+
+        <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/dashboard_welcome"
-            android:textSize="16sp"
-            android:textColor="@color/fit_text"
-            android:gravity="center"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="35dp"/>
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
 
-        <GridLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:columnCount="2"
-            android:rowCount="2">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
 
-            <TextView
-                android:id="@+id/workoutCard"
-                android:layout_width="0dp"
-                android:layout_height="140dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="6dp"
-                android:background="@color/fit_card"
-                android:gravity="center"
-                android:text="🏋\n\nWorkouts"
-                android:textSize="19sp"
-                android:textStyle="bold"
-                android:textColor="@color/fit_text"
-                android:clickable="true"
-                android:focusable="true"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="FitTrack"
+                    android:textSize="32sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/fit_primary"
+                    android:gravity="center"
+                    android:layout_marginTop="35dp" />
 
-            <TextView
-                android:id="@+id/waterCard"
-                android:layout_width="0dp"
-                android:layout_height="140dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="6dp"
-                android:background="@color/fit_card"
-                android:gravity="center"
-                android:text="💧\n\nWater Intake"
-                android:textSize="19sp"
-                android:textStyle="bold"
-                android:textColor="@color/fit_text"
-                android:clickable="true"
-                android:focusable="true"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dashboard_welcome"
+                    android:textSize="16sp"
+                    android:textColor="@color/fit_text"
+                    android:gravity="center"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="35dp" />
 
-            <TextView
-                android:id="@+id/stepsCard"
-                android:layout_width="0dp"
-                android:layout_height="140dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="6dp"
-                android:background="@color/fit_card"
-                android:gravity="center"
-                android:text="👟\n\nDaily Steps"
-                android:textSize="19sp"
-                android:textStyle="bold"
-                android:textColor="@color/fit_text"
-                android:clickable="true"
-                android:focusable="true"/>
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:columnCount="2"
+                    android:rowCount="2">
 
-            <TextView
-                android:id="@+id/goalsCard"
-                android:layout_width="0dp"
-                android:layout_height="140dp"
-                android:layout_columnWeight="1"
-                android:layout_margin="6dp"
-                android:background="@color/fit_card"
-                android:gravity="center"
-                android:text="🎯\n\nMy Goals"
-                android:textSize="19sp"
-                android:textStyle="bold"
-                android:textColor="@color/fit_text"
-                android:clickable="true"
-                android:focusable="true"/>
+                    <TextView
+                        android:id="@+id/workoutCard"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="6dp"
+                        android:background="@color/fit_card"
+                        android:gravity="center"
+                        android:text="🏋&#10;&#10;Workouts"
+                        android:textSize="19sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/fit_text"
+                        android:clickable="true"
+                        android:focusable="true" />
 
-        </GridLayout>
+                    <TextView
+                        android:id="@+id/waterCard"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="6dp"
+                        android:background="@color/fit_card"
+                        android:gravity="center"
+                        android:text="💧&#10;&#10;Water Intake"
+                        android:textSize="19sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/fit_text"
+                        android:clickable="true"
+                        android:focusable="true" />
 
-        <Button
-            android:id="@+id/profileButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="My Profile"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#1976D2"
-            android:layout_marginTop="35dp"/>
+                    <TextView
+                        android:id="@+id/stepsCard"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="6dp"
+                        android:background="@color/fit_card"
+                        android:gravity="center"
+                        android:text="👟&#10;&#10;Daily Steps"
+                        android:textSize="19sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/fit_text"
+                        android:clickable="true"
+                        android:focusable="true" />
 
-        <Button
-            android:id="@+id/logoutButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Logout"
-            android:textColor="#FFFFFF"
-            android:backgroundTint="#64748B"
-            android:layout_marginTop="10dp"/>
+                    <TextView
+                        android:id="@+id/goalsCard"
+                        android:layout_width="0dp"
+                        android:layout_height="140dp"
+                        android:layout_columnWeight="1"
+                        android:layout_margin="6dp"
+                        android:background="@color/fit_card"
+                        android:gravity="center"
+                        android:text="🎯&#10;&#10;My Goals"
+                        android:textSize="19sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/fit_text"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                </GridLayout>
+
+                <Button
+                    android:id="@+id/exerciseLibraryButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Exercise Library"
+                    android:layout_marginTop="12dp"
+                    android:backgroundTint="@color/fit_primary"
+                    android:textColor="@android:color/white" />
+
+                <Button
+                    android:id="@+id/profileButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="My Profile"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#1976D2"
+                    android:layout_marginTop="35dp" />
+
+                <Button
+                    android:id="@+id/logoutButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Logout"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#64748B"
+                    android:layout_marginTop="10dp" />
+
+            </LinearLayout>
+        </ScrollView>
 
     </LinearLayout>
 
-</ScrollView>
+    <!-- Sliding Navigation Drawer -->
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/navigationView"
+        android:layout_width="280dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="@color/fit_card"
+        app:itemTextColor="@color/fit_text"
+        app:itemIconTint="@color/fit_primary"
+        app:menu="@menu/drawer_menu" />
+
+</androidx.drawerlayout.widget.DrawerLayout>

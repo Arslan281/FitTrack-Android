@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/fit_card"
+    android:padding="16dp"
+    android:layout_marginVertical="6dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/recordExercise"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="Push-ups"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/fit_primary" />
+
+        <TextView
+            android:id="@+id/recordCategoryBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Strength"
+            android:textSize="12sp"
+            android:textColor="@color/fit_text"
+            android:background="#331976D2"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+
+        <TextView
+            android:id="@+id/recordDuration"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="⏱ 20 mins"
+            android:textSize="14sp"
+            android:textColor="@color/fit_text" />
+
+        <TextView
+            android:id="@+id/recordDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="📅 2025-02-23"
+            android:textSize="14sp"
+            android:textColor="@color/fit_text" />
+
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/recordNotes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Notes: Felt great!"
+        android:textSize="13sp"
+        android:textColor="@color/fit_text"
+        android:layout_marginTop="6dp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end"
+        android:layout_marginTop="10dp">
+
+        <Button
+            android:id="@+id/editRecordButton"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="Edit"
+            android:textSize="12sp"
+            android:paddingHorizontal="12dp"
+            android:textColor="@color/fit_primary"
+            app:strokeColor="@color/fit_primary" />
+
+        <Button
+            android:id="@+id/deleteRecordButton"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:text="Delete"
+            android:textSize="12sp"
+            android:paddingHorizontal="12dp"
+            android:layout_marginStart="8dp"
+            android:textColor="#DC2626"
+            app:strokeColor="#DC2626" />
+
+    </LinearLayout>
+
+</LinearLayout>

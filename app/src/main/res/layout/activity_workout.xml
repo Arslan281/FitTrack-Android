@@ -1,6 +1,6 @@
-
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/fit_background"
@@ -29,7 +29,7 @@
             android:textSize="16sp"
             android:textColor="@color/fit_text"
             android:gravity="center"
-            android:layout_marginBottom="30dp"/>
+            android:layout_marginBottom="24dp"/>
 
         <TextView
             android:layout_width="wrap_content"
@@ -83,7 +83,7 @@
             android:gravity="center"
             android:padding="25dp"
             android:background="@color/fit_card"
-            android:layout_marginTop="30dp">
+            android:layout_marginTop="20dp">
 
             <TextView
                 android:id="@+id/exerciseName"
@@ -111,7 +111,7 @@
                 android:textSize="28sp"
                 android:textStyle="bold"
                 android:textColor="@color/fit_primary"
-                android:layout_marginTop="25dp"/>
+                android:layout_marginTop="20dp"/>
 
             <ProgressBar
                 android:id="@+id/workoutProgress"
@@ -121,7 +121,7 @@
                 android:max="5"
                 android:progress="0"
                 android:progressTint="@color/fit_primary"
-                android:layout_marginTop="20dp"/>
+                android:layout_marginTop="16dp"/>
 
         </LinearLayout>
 
@@ -132,7 +132,16 @@
             android:text="Complete Set"
             android:textColor="#FFFFFF"
             android:backgroundTint="#1976D2"
-            android:layout_marginTop="30dp"/>
+            android:layout_marginTop="20dp"/>
+
+        <Button
+            android:id="@+id/saveDbButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="💾 Save Workout Session to SQLite"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#10B981"
+            android:layout_marginTop="10dp"/>
 
         <Button
             android:id="@+id/resetWorkoutButton"
@@ -143,6 +152,71 @@
             android:backgroundTint="#64748B"
             android:layout_marginTop="10dp"/>
 
+        <!-- SQLite History Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="32dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="💾 Saved Workouts (SQLite)"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/fit_text" />
+
+                <Button
+                    android:id="@+id/addCustomWorkoutButton"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:text="+ Log Custom"
+                    android:textSize="12sp"
+                    android:textColor="@color/fit_primary"
+                    app:strokeColor="@color/fit_primary" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/sqliteSummaryText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Total Workouts: 0 | Total Duration: 0 mins"
+                android:textSize="13sp"
+                android:textColor="@color/fit_primary"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/sqliteEmptyStateText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="No workouts saved to local database yet. Save a workout above or click '+ Log Custom'!"
+                android:textSize="14sp"
+                android:textColor="@color/fit_text"
+                android:gravity="center"
+                android:padding="20dp"
+                android:background="@color/fit_card"
+                android:layout_marginTop="12dp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/sqliteRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:layout_marginTop="12dp"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
         <Button
             android:id="@+id/backDashboardButton"
             android:layout_width="match_parent"
@@ -150,7 +224,7 @@
             android:text="Back to Dashboard"
             android:textColor="@color/fit_text"
             android:backgroundTint="@color/fit_card"
-            android:layout_marginTop="10dp"/>
+            android:layout_marginTop="32dp"/>
 
     </LinearLayout>
 

@@ -1,9 +1,11 @@
+
 package com.example.myapplication;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
@@ -14,17 +16,23 @@ public class MainActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_main);
 
-        new Handler(Looper.getMainLooper())
-                .postDelayed(() -> {
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
 
-                    Intent intent = new Intent(
-                            MainActivity.this,
-                            LoginActivity.class
-                    );
+            SessionManager sessionManager = new SessionManager(this);
 
-                    startActivity(intent);
-                    finish();
+            Intent intent;
 
-                }, 2000);
+            if (sessionManager.isLoggedIn()) {
+                intent = new Intent(MainActivity.this,
+                        DashboardActivity.class);
+            } else {
+                intent = new Intent(MainActivity.this,
+                        LoginActivity.class);
+            }
+
+            startActivity(intent);
+            finish();
+
+        }, 2000);
     }
 }

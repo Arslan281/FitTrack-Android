@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/fit_background">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/notifToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/fit_primary"
+        android:elevation="4dp"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:title="Workout Reminders &amp; Notifications"
+        app:titleTextColor="@android:color/white" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="🔔 Local Notification Manager"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:textColor="@color/fit_primary"
+                android:gravity="center"
+                android:layout_marginTop="16dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Test local workout reminders and schedule automatic notifications via WorkManager."
+                android:textSize="14sp"
+                android:textColor="@color/fit_text"
+                android:gravity="center"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="24dp" />
+
+            <!-- Card 1: Instant Test Notification -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/fit_card"
+                android:padding="20dp"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⚡ Trigger Instant Test Notification"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/fit_text" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sends a local NotificationCompat builder alert immediately."
+                    android:textSize="13sp"
+                    android:textColor="@color/fit_text"
+                    android:layout_marginTop="4dp" />
+
+                <Button
+                    android:id="@+id/triggerTestNotifButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Send Instant Notification"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#1976D2"
+                    android:layout_marginTop="16dp" />
+
+            </LinearLayout>
+
+            <!-- Card 2: Schedule WorkManager Reminder -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/fit_card"
+                android:padding="20dp"
+                android:layout_marginBottom="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⏰ Schedule Reminder (WorkManager)"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/fit_text" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Schedules an asynchronous background reminder task."
+                    android:textSize="13sp"
+                    android:textColor="@color/fit_text"
+                    android:layout_marginTop="4dp" />
+
+                <Button
+                    android:id="@+id/scheduleReminderButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Schedule 10-Sec Workout Reminder"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#10B981"
+                    android:layout_marginTop="16dp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/notifStatusText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="14sp"
+                android:textColor="@color/fit_primary"
+                android:gravity="center"
+                android:layout_marginTop="12dp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

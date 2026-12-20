@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/fit_background">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/apiToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/fit_primary"
+        android:elevation="4dp"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:title="FitTrack REST API Sync"
+        app:titleTextColor="@android:color/white" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Section 1: Submit to API (POST) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@color/fit_card"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🌐 Submit Workout to Remote API (POST)"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/fit_primary" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Simulates submitting workout data to remote REST server (JSONPlaceholder)."
+                    android:textSize="13sp"
+                    android:textColor="@color/fit_text"
+                    android:layout_marginTop="4dp" />
+
+                <EditText
+                    android:id="@+id/apiTitleInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Workout Title / Exercise Name"
+                    android:textColor="@color/fit_text"
+                    android:textColorHint="#94A3B8"
+                    android:layout_marginTop="12dp" />
+
+                <EditText
+                    android:id="@+id/apiBodyInput"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Workout Details / Reps / Duration"
+                    android:textColor="@color/fit_text"
+                    android:textColorHint="#94A3B8"
+                    android:layout_marginTop="8dp" />
+
+                <Button
+                    android:id="@+id/postApiButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Send POST Request to API"
+                    android:textColor="#FFFFFF"
+                    android:backgroundTint="#10B981"
+                    android:layout_marginTop="12dp" />
+
+                <TextView
+                    android:id="@+id/postStatusText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textSize="13sp"
+                    android:textColor="@color/fit_primary"
+                    android:layout_marginTop="8dp"
+                    android:visibility="gone" />
+
+            </LinearLayout>
+
+            <!-- Section 2: Fetch Remote Tips/Posts (GET) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="24dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_height="wrap_content"
+                        android:text="📥 Remote Fitness Tips (GET API)"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/fit_text" />
+
+                    <Button
+                        android:id="@+id/fetchApiButton"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="38dp"
+                        android:text="Fetch GET"
+                        android:textSize="12sp"
+                        android:textColor="@color/fit_primary"
+                        app:strokeColor="@color/fit_primary" />
+
+                </LinearLayout>
+
+                <ProgressBar
+                    android:id="@+id/apiProgressBar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginVertical="16dp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/apiErrorText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Unable to connect to server. Check connection."
+                    android:textColor="#DC2626"
+                    android:gravity="center"
+                    android:layout_marginVertical="16dp"
+                    android:visibility="gone" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/apiRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false"
+                    android:layout_marginTop="8dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</LinearLayout>

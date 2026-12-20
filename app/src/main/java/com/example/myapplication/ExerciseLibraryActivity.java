@@ -1,9 +1,10 @@
 package com.example.myapplication;
+
+import android.os.Bundle;
 import android.view.ContextMenu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
-import android.os.Bundle;
 import android.widget.ListView;
 import android.widget.Toast;
 
@@ -33,32 +34,33 @@ public class ExerciseLibraryActivity extends AppCompatActivity {
         AdapterView.AdapterContextMenuInfo info =
                 (AdapterView.AdapterContextMenuInfo) item.getMenuInfo();
 
-        int position = info.position;
+        if (info != null) {
+            int position = info.position;
 
-        if (item.getItemId() == 1) {
-            WorkoutItem selectedWorkout = workouts.get(position);
+            if (item.getItemId() == 1) {
+                WorkoutItem selectedWorkout = workouts.get(position);
 
-            Toast.makeText(this,
-                    selectedWorkout.getName() + ": " +
-                            selectedWorkout.getDescription(),
-                    Toast.LENGTH_LONG).show();
+                Toast.makeText(this,
+                        selectedWorkout.getName() + ": " +
+                                selectedWorkout.getDescription(),
+                        Toast.LENGTH_LONG).show();
 
-            return true;
+                return true;
 
-        } else if (item.getItemId() == 2) {
-            workouts.remove(position);
-            adapter.notifyDataSetChanged();
+            } else if (item.getItemId() == 2) {
+                workouts.remove(position);
+                adapter.notifyDataSetChanged();
 
-            Toast.makeText(this,
-                    "Exercise Deleted",
-                    Toast.LENGTH_SHORT).show();
+                Toast.makeText(this,
+                        "Exercise Deleted",
+                        Toast.LENGTH_SHORT).show();
 
-            return true;
+                return true;
+            }
         }
 
         return super.onContextItemSelected(item);
     }
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -66,23 +68,25 @@ public class ExerciseLibraryActivity extends AppCompatActivity {
         setContentView(R.layout.activity_exercise_library);
 
         workoutList = findViewById(R.id.workoutList);
-        registerForContextMenu(workoutList);
+        if (workoutList != null) {
+            registerForContextMenu(workoutList);
 
-        workouts = WorkoutData.getWorkouts();
+            workouts = WorkoutData.getWorkouts();
 
-        adapter = new WorkoutAdapter(this, workouts);
+            adapter = new WorkoutAdapter(this, workouts);
 
-        workoutList.setAdapter(adapter);
+            workoutList.setAdapter(adapter);
 
-        workoutList.setOnItemClickListener((parent, view, position, id) -> {
-            WorkoutItem selectedWorkout = workouts.get(position);
+            workoutList.setOnItemClickListener((parent, view, position, id) -> {
+                WorkoutItem selectedWorkout = workouts.get(position);
 
-            Toast.makeText(
-                    this,
-                    selectedWorkout.getName() + ": " +
-                            selectedWorkout.getDescription(),
-                    Toast.LENGTH_SHORT
-            ).show();
-        });
+                Toast.makeText(
+                        this,
+                        selectedWorkout.getName() + ": " +
+                                selectedWorkout.getDescription(),
+                        Toast.LENGTH_SHORT
+                ).show();
+            });
+        }
     }
 }

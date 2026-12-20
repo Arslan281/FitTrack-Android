@@ -1,102 +1,85 @@
+# FitTrack – Android Fitness Tracking App
 
-# FitTrack – Android Fitness Application
+FitTrack is an Android fitness tracking application developed using Java and XML in Android Studio. It provides users with a simple interface to explore exercises, manage workouts, and track their fitness activities.
 
-## Project Overview
+## Features
 
-FitTrack is an Android fitness companion application developed using Java and XML in Android Studio. It demonstrates Android UI design, Activity navigation, data handling, adapters, and different navigation and menu components.
+### Core Features
+- User registration and login interface.
+- Forgot and reset password screens.
+- Dashboard with navigation drawer and tabs.
+- User profile screen.
+- Exercise library with exercise information.
+- Workout tracking for Push-ups, Squats, and Plank.
+- Custom workout management.
 
-## Implemented Features
+### Advanced Features – Assignment 4
 
-### Assignment 2 – Core Application
-- Splash Screen with automatic navigation
-- Login and Registration screens with input validation
-- Forgot Password and Reset Password screens
-- Dashboard with fitness modules displayed using GridLayout
-- Interactive Workout Tracker with exercise selection and progress bar
-- User Profile with editing and Logout options
-- Light and Dark Mode support
-- Landscape-specific string resources
+**1. SharedPreferences**
+- Stores login session information locally.
+- Maintains the user's login state when reopening the app.
+- Supports logout and session clearing.
 
-### Assignment 3 – Advanced Android Features
-- Custom ArrayAdapter for displaying workout information
-- ListView-based Exercise Library
-- Local ArrayList data source containing exercise information
-- Options Menu in the Dashboard Toolbar
-- Context Menu with View Details and Delete options
-- Popup Menu for individual exercise items
-- Tab Navigation for Home, Exercises, and Workout
-- Navigation Drawer for accessing major application sections
-- Click listeners and menu selection handling
+**2. SQLite Database**
+- Stores workout records locally.
+- Supports adding, viewing, updating, and deleting workout records.
+- Allows workout history to remain available offline.
 
-## Data Source and Adapter
+**3. REST API Integration**
+- Uses Retrofit for HTTP communication.
+- Retrieves posts from JSONPlaceholder using GET.
+- Sends new posts using POST.
+- Uses Gson for JSON conversion.
 
-The Exercise Library uses a local ArrayList of WorkoutItem objects as its data source.
+**4. WebView Integration**
+- Displays external fitness resources inside the application.
+- Uses Android WebView to load web content.
 
-Each workout contains:
-- Exercise name
-- Exercise category
-- Duration or repetitions
-- Exercise description
-
-A custom WorkoutAdapter extends Android's ArrayAdapter to display workout data using a custom XML row layout.
+**5. Notifications and WorkManager**
+- Sends instant local workout notifications.
+- Schedules background workout reminders using WorkManager.
+- Supports Android notification permission requirements.
 
 ## Technologies Used
 
-- Java
-- XML
-- Android Studio
-- AndroidX AppCompat
-- Material Components
-- SharedPreferences
-- Android Intents
-- ArrayList and ArrayAdapter
-- ListView
-- TabLayout
-- NavigationView
-- PopupMenu and ContextMenu
+- **Language:** Java
+- **UI:** XML
+- **IDE:** Android Studio
+- **Local Storage:** SQLite and SharedPreferences
+- **API Integration:** Retrofit and Gson
+- **Background Tasks:** WorkManager
+- **Notifications:** Android NotificationCompat
+- **Web Content:** Android WebView
+- **API Testing:** Postman
 
-## Android Concepts Demonstrated
+## API Information
 
-- LinearLayout, ConstraintLayout, RelativeLayout, and GridLayout
-- Custom layouts and reusable row designs
-- Adapters and local data collections
-- Options, Context, and Popup Menus
-- Tab-based navigation
-- Navigation Drawer
-- Explicit Intents between Activities
-- Input validation
-- Default and alternative resources (`values/`, `values-night/`, and `values-land/`)
+FitTrack uses the JSONPlaceholder testing API.
 
-## Navigation Flow
+Base URL: `https://jsonplaceholder.typicode.com/`
 
-Splash → Login → Dashboard
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/posts?_limit=10` | Retrieve sample posts |
+| POST | `/posts` | Submit a sample post |
 
-Dashboard → Exercise Library / Workout Tracker / Profile
+Note: JSONPlaceholder is a testing service. POST requests simulate data creation and do not permanently store submitted posts.
 
-Dashboard Toolbar → Options Menu
-
-Dashboard Tabs → Home / Exercises / Workout
-
-Navigation Drawer → Home / Exercises / Workout / Profile / Logout
-
-Login → Register → Login
-
-Login → Forgot Password → Reset Password → Login
-
-Profile → Logout → Login
-
-## How to Run
+## Installation
 
 1. Clone or download this repository.
 2. Open the project in Android Studio.
-3. Allow Gradle synchronization to complete.
+3. Allow Gradle to synchronize the project dependencies.
 4. Connect an Android device or start an emulator.
 5. Build and run the application.
 
-## Note
+## Project Information
 
-Authentication and password recovery are simulated locally for academic demonstration purposes. Exercise information is stored in an in-memory ArrayList and is not connected to a remote database.
+**Project Name:** FitTrack  
+**Platform:** Android  
+**Development Language:** Java  
+**Project Type:** University Android Application Development Assignment
 
 ## Repository
 
-GitHub: https://github.com/Arslan281/FitTrack-Android
+[FitTrack – Android](https://github.com/Arslan281/FitTrack-Android)

@@ -16,10 +16,14 @@ public class LoginActivity extends AppCompatActivity {
     Button loginButton, registerButton;
     TextView forgotPassword;
 
+    private SessionManager sessionManager;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+
+        sessionManager = new SessionManager(this);
 
         emailInput = findViewById(R.id.emailInput);
         passwordInput = findViewById(R.id.passwordInput);
@@ -47,12 +51,17 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
 
-            // Demo login: checks inputs, not real credentials.
+            // Save login session using SharedPreferences.
+            // This is a demo login, not server-side authentication.
+            sessionManager.saveSession(email);
+
             Intent intent = new Intent(
                     LoginActivity.this,
                     DashboardActivity.class
             );
+
             startActivity(intent);
+            finish();
         });
 
         registerButton.setOnClickListener(v -> {
